@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Button } from "@/components/ui/button";
 
 export default function Home() {
   return (
@@ -12,6 +13,19 @@ export default function Home() {
           height={38}
           priority
         />
+        
+        {/* Shadcn/UI Demo */}
+        <div className="flex flex-col items-center gap-4 p-6 border rounded-lg bg-card">
+          <h2 className="text-xl font-semibold">Shadcn/UI is Ready! 🎉</h2>
+          <div className="flex gap-2 flex-wrap justify-center">
+            <Button>Default Button</Button>
+            <Button variant="secondary">Secondary</Button>
+            <Button variant="outline">Outline</Button>
+            <Button variant="destructive">Destructive</Button>
+            <Button variant="ghost">Ghost</Button>
+          </div>
+        </div>
+
         <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
           <li className="mb-2 tracking-[-.01em]">
             Get started by editing{" "}
