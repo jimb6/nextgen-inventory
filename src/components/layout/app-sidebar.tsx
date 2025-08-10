@@ -1,6 +1,7 @@
 "use client"
 
 import { ChevronUp, FileText, Home, Package, ShoppingCart, Truck, Warehouse, BarChart3, User2, Settings } from "lucide-react"
+import { usePathname } from "next/navigation"
 
 import {
   Sidebar,
@@ -160,6 +161,20 @@ const adminItems = [
 ]
 
 export function AppSidebar() {
+  const pathname = usePathname()
+
+  // Check if a path is active
+  const isActive = (url: string) => {
+    if (url === '/') {
+      return pathname === '/'
+    }
+    return pathname.startsWith(url)
+  }
+
+  // Check if any sub-item in a group is active
+  const hasActiveSubItem = (items?: Array<{ url: string }>) => {
+    return items?.some(item => isActive(item.url)) || false
+  }
   return (
     <Sidebar>
       <SidebarHeader>
@@ -178,7 +193,9 @@ export function AppSidebar() {
                   {item.items ? (
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <SidebarMenuButton>
+                        <SidebarMenuButton 
+                          className={hasActiveSubItem(item.items) ? "bg-accent text-accent-foreground" : ""}
+                        >
                           <item.icon />
                           <span>{item.title}</span>
                         </SidebarMenuButton>
@@ -189,7 +206,11 @@ export function AppSidebar() {
                         className="w-64"
                       >
                         {item.items.map((subItem) => (
-                          <DropdownMenuItem key={subItem.title} asChild>
+                          <DropdownMenuItem 
+                            key={subItem.title} 
+                            asChild
+                            className={isActive(subItem.url) ? "bg-accent" : ""}
+                          >
                             <Link href={subItem.url} className="flex flex-col items-start gap-1">
                               <span className="font-medium">{subItem.title}</span>
                               <span className="text-xs text-muted-foreground">
@@ -201,7 +222,7 @@ export function AppSidebar() {
                       </DropdownMenuContent>
                     </DropdownMenu>
                   ) : (
-                    <SidebarMenuButton asChild>
+                    <SidebarMenuButton asChild isActive={isActive(item.url)}>
                       <Link href={item.url}>
                         <item.icon />
                         <span>{item.title}</span>
@@ -219,7 +240,7 @@ export function AppSidebar() {
             <SidebarMenu>
               {adminItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild>
+                  <SidebarMenuButton asChild isActive={isActive(item.url)}>
                     <Link href={item.url}>
                       <item.icon />
                       <span>{item.title}</span>
