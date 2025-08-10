@@ -1,117 +1,280 @@
-import Image from "next/image";
-import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { SidebarTrigger } from "@/components/ui/sidebar"
+import { 
+  Package, 
+  ShoppingCart, 
+  Truck, 
+  AlertTriangle, 
+  TrendingUp, 
+  TrendingDown,
+  Clock,
+  CheckCircle,
+  XCircle,
+  Eye
+} from "lucide-react"
 
-export default function Home() {
+export default function Dashboard() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        
-        {/* Shadcn/UI Demo */}
-        <div className="flex flex-col items-center gap-4 p-6 border rounded-lg bg-card">
-          <h2 className="text-xl font-semibold">Shadcn/UI is Ready! 🎉</h2>
-          <div className="flex gap-2 flex-wrap justify-center">
-            <Button>Default Button</Button>
-            <Button variant="secondary">Secondary</Button>
-            <Button variant="outline">Outline</Button>
-            <Button variant="destructive">Destructive</Button>
-            <Button variant="ghost">Ghost</Button>
+    <div className="flex-1 space-y-6 p-6">
+      <div className="flex items-center gap-4">
+        <SidebarTrigger />
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
+          <p className="text-muted-foreground">
+            Overview of your inventory operations
+          </p>
+        </div>
+      </div>
+
+      {/* Key Metrics Grid */}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">
+              Total Inventory Value
+            </CardTitle>
+            <Package className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">$2,847,320</div>
+            <p className="text-xs text-muted-foreground">
+              <span className="text-green-600 flex items-center gap-1">
+                <TrendingUp className="h-3 w-3" />
+                +2.1%
+              </span>
+              from last month
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">
+              Open Purchase Orders
+            </CardTitle>
+            <ShoppingCart className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">247</div>
+            <p className="text-xs text-muted-foreground">
+              <span className="text-red-600 flex items-center gap-1">
+                <TrendingDown className="h-3 w-3" />
+                -5.2%
+              </span>
+              from last week
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">
+              Pending Receipts
+            </CardTitle>
+            <Truck className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">89</div>
+            <p className="text-xs text-muted-foreground">
+              <span className="text-orange-600 flex items-center gap-1">
+                <Clock className="h-3 w-3" />
+                12 overdue
+              </span>
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">
+              Low Stock Items
+            </CardTitle>
+            <AlertTriangle className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">34</div>
+            <p className="text-xs text-muted-foreground">
+              <span className="text-red-600">
+                Critical: 8 items
+              </span>
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Recent Activity & Alerts */}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+        <Card className="col-span-4">
+          <CardHeader>
+            <CardTitle>Recent Activity</CardTitle>
+            <CardDescription>
+              Latest inventory transactions and approvals
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {[
+                {
+                  id: "PR-2024-001234",
+                  type: "Purchase Requisition",
+                  status: "Approved",
+                  amount: "$15,420",
+                  time: "2 hours ago",
+                  icon: CheckCircle,
+                  statusColor: "text-green-600"
+                },
+                {
+                  id: "PO-2024-005678",
+                  type: "Purchase Order",
+                  status: "Pending Approval",
+                  amount: "$8,750",
+                  time: "4 hours ago",
+                  icon: Clock,
+                  statusColor: "text-orange-600"
+                },
+                {
+                  id: "GRN-2024-009876",
+                  type: "Goods Receipt",
+                  status: "Completed",
+                  amount: "285 units",
+                  time: "6 hours ago",
+                  icon: CheckCircle,
+                  statusColor: "text-green-600"
+                },
+                {
+                  id: "RFQ-2024-001122",
+                  type: "RFQ Response",
+                  status: "Quote Received",
+                  amount: "$22,100",
+                  time: "1 day ago",
+                  icon: Eye,
+                  statusColor: "text-blue-600"
+                },
+                {
+                  id: "QC-2024-003344",
+                  type: "Quality Control",
+                  status: "Failed",
+                  amount: "Lot #LT-4455",
+                  time: "1 day ago",
+                  icon: XCircle,
+                  statusColor: "text-red-600"
+                }
+              ].map((activity) => (
+                <div key={activity.id} className="flex items-center justify-between p-3 border rounded-lg">
+                  <div className="flex items-center gap-3">
+                    <activity.icon className={`h-5 w-5 ${activity.statusColor}`} />
+                    <div>
+                      <p className="font-medium">{activity.id}</p>
+                      <p className="text-sm text-muted-foreground">{activity.type}</p>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <Badge variant={activity.status === "Failed" ? "destructive" : activity.status === "Pending Approval" ? "secondary" : "default"}>
+                      {activity.status}
+                    </Badge>
+                    <p className="text-sm text-muted-foreground mt-1">{activity.time}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="font-medium">{activity.amount}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="col-span-3">
+          <CardHeader>
+            <CardTitle>Action Items</CardTitle>
+            <CardDescription>
+              Items requiring your attention
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {[
+                {
+                  title: "Approve Purchase Requisitions",
+                  count: 12,
+                  priority: "high",
+                  description: "Pending manager approval"
+                },
+                {
+                  title: "Review Low Stock Items", 
+                  count: 34,
+                  priority: "medium",
+                  description: "Below reorder point"
+                },
+                {
+                  title: "Complete Cycle Counts",
+                  count: 8,
+                  priority: "medium", 
+                  description: "Scheduled for this week"
+                },
+                {
+                  title: "Process Quality Rejections",
+                  count: 3,
+                  priority: "high",
+                  description: "Failed QC inspection"
+                },
+                {
+                  title: "Update Supplier Prices",
+                  count: 15,
+                  priority: "low",
+                  description: "Price lists expired"
+                }
+              ].map((item, index) => (
+                <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2">
+                      <p className="font-medium">{item.title}</p>
+                      <Badge variant={item.priority === "high" ? "destructive" : item.priority === "medium" ? "secondary" : "outline"}>
+                        {item.count}
+                      </Badge>
+                    </div>
+                    <p className="text-sm text-muted-foreground">{item.description}</p>
+                  </div>
+                  <Button variant="outline" size="sm">
+                    View
+                  </Button>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Quick Actions */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Quick Actions</CardTitle>
+          <CardDescription>
+            Common tasks and shortcuts
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <Button className="h-16 flex-col gap-2">
+              <ShoppingCart className="h-5 w-5" />
+              New Purchase Order
+            </Button>
+            <Button variant="outline" className="h-16 flex-col gap-2">
+              <Package className="h-5 w-5" />
+              Receive Goods
+            </Button>
+            <Button variant="outline" className="h-16 flex-col gap-2">
+              <Truck className="h-5 w-5" />
+              Create Transfer
+            </Button>
+            <Button variant="outline" className="h-16 flex-col gap-2">
+              <AlertTriangle className="h-5 w-5" />
+              Stock Adjustment
+            </Button>
           </div>
-        </div>
-
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        </CardContent>
+      </Card>
     </div>
-  );
+  )
 }
