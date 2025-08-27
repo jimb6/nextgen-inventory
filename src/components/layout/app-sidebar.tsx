@@ -98,7 +98,7 @@ const items = [
       },
       {
         title: "Quality Control",
-        url: "/warehouse/quality",
+        url: "/warehouse/quality-control",
         description: "QC and inspection"
       },
       {
