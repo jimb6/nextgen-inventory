@@ -310,7 +310,7 @@ export default function WarehouseReceiving() {
                               <span className="text-muted-foreground">0</span>
                             )}
                           </div>
-                          <div className="col-span-2">${item.unitPrice.toFixed(2)}</div>
+                          <div className="col-span-2">₱{item.unitPrice.toFixed(2)}</div>
                         </div>
                       ))}
                     </div>
@@ -364,7 +364,7 @@ export default function WarehouseReceiving() {
                       <TableCell>{receipt.receivedDate}</TableCell>
                       <TableCell>{receipt.receivedBy}</TableCell>
                       <TableCell>{receipt.totalItems} items</TableCell>
-                      <TableCell>${receipt.totalValue.toLocaleString()}</TableCell>
+                      <TableCell>₱{receipt.totalValue.toLocaleString()}</TableCell>
                       <TableCell>
                         <div className="flex gap-2">
                           <Button size="sm" variant="outline">

@@ -180,7 +180,7 @@ export default function PurchaseRequisitions() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              ${mockRequisitions.reduce((sum, r) => sum + r.totalAmount, 0).toLocaleString()}
+              ₱{mockRequisitions.reduce((sum, r) => sum + r.totalAmount, 0).toLocaleString()}
             </div>
             <p className="text-xs text-muted-foreground">
               Pending requests
@@ -350,7 +350,7 @@ export default function PurchaseRequisitions() {
                   <TableCell>{req.requestedBy}</TableCell>
                   <TableCell>{req.department}</TableCell>
                   <TableCell>{getStatusBadge(req.status)}</TableCell>
-                  <TableCell>${req.totalAmount.toLocaleString()}</TableCell>
+                  <TableCell>₱{req.totalAmount.toLocaleString()}</TableCell>
                   <TableCell>{req.requestDate}</TableCell>
                   <TableCell>{req.requiredDate}</TableCell>
                   <TableCell>{req.lineItems} items</TableCell>

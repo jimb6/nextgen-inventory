@@ -21,7 +21,19 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DialogFooter,
 } from "@/components/ui/dialog"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { 
@@ -39,14 +51,33 @@ import {
   CheckCircle, 
   AlertTriangle,
   Eye,
+  Edit,
+  Trash2,
   Filter,
   Users,
   MapPin,
   Truck,
   ArrowRight
 } from "lucide-react"
+import { toast } from "sonner"
 
-const mockPutawayTasks = [
+interface PutawayTask {
+  id: string;
+  item: string;
+  sku: string;
+  receiptId: string;
+  quantity: number;
+  receivedLocation: string;
+  suggestedLocation: string;
+  assignedTo: string;
+  priority: "High" | "Normal" | "Low";
+  status: "Pending" | "In Progress" | "Completed" | "On Hold";
+  createdDate: string;
+  dueDate: string;
+  notes?: string;
+}
+
+const initialMockPutawayTasks: PutawayTask[] = [
   {
     id: "PUT-2025-0001",
     item: "Laptop Dell XPS 15",

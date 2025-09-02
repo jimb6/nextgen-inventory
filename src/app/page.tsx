@@ -38,7 +38,7 @@ export default function Dashboard() {
             <Package className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">$2,847,320</div>
+            <div className="text-2xl font-bold">₱2,847,320</div>
             <p className="text-xs text-muted-foreground">
               <span className="text-green-600 flex items-center gap-1">
                 <TrendingUp className="h-3 w-3" />
@@ -120,7 +120,7 @@ export default function Dashboard() {
                   id: "PR-2024-001234",
                   type: "Purchase Requisition",
                   status: "Approved",
-                  amount: "$15,420",
+                  amount: "₱15,420",
                   time: "2 hours ago",
                   icon: CheckCircle,
                   statusColor: "text-green-600"
@@ -129,7 +129,7 @@ export default function Dashboard() {
                   id: "PO-2024-005678",
                   type: "Purchase Order",
                   status: "Pending Approval",
-                  amount: "$8,750",
+                  amount: "₱8,750",
                   time: "4 hours ago",
                   icon: Clock,
                   statusColor: "text-orange-600"
@@ -147,7 +147,7 @@ export default function Dashboard() {
                   id: "RFQ-2024-001122",
                   type: "RFQ Response",
                   status: "Quote Received",
-                  amount: "$22,100",
+                  amount: "₱22,100",
                   time: "1 day ago",
                   icon: Eye,
                   statusColor: "text-blue-600"

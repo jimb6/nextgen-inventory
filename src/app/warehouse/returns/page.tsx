@@ -202,7 +202,7 @@ export default function ReturnsPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              ${mockReturns.reduce((sum, r) => sum + (r.refundAmount || r.creditAmount || 0), 0).toLocaleString()}
+              ₱{mockReturns.reduce((sum, r) => sum + (r.refundAmount || r.creditAmount || 0), 0).toLocaleString()}
             </div>
             <p className="text-xs text-muted-foreground">
               Total refunds/credits
@@ -415,7 +415,7 @@ export default function ReturnsPage() {
                   </TableCell>
                   <TableCell>
                     <div className="font-semibold">
-                      ${(returnItem.refundAmount || returnItem.creditAmount || 0).toLocaleString()}
+                      ₱{(returnItem.refundAmount || returnItem.creditAmount || 0).toLocaleString()}
                     </div>
                     {returnItem.replacement && (
                       <div className="text-xs text-muted-foreground">+ Replacement</div>

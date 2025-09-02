@@ -58,7 +58,7 @@ const mockPurchaseOrders = [
     lineItems: 3,
     buyer: "Alice Johnson",
     terms: "Net 30",
-    currency: "USD"
+    currency: "PHP"
   },
   {
     id: "PO-2024-005677",
@@ -71,7 +71,7 @@ const mockPurchaseOrders = [
     lineItems: 5,
     buyer: "Bob Smith",
     terms: "Net 30",
-    currency: "USD"
+    currency: "PHP"
   },
   {
     id: "PO-2024-005676",
@@ -84,7 +84,7 @@ const mockPurchaseOrders = [
     lineItems: 8,
     buyer: "Carol Davis",
     terms: "Net 15",
-    currency: "USD"
+    currency: "PHP"
   },
   {
     id: "PO-2024-005675",
@@ -97,7 +97,7 @@ const mockPurchaseOrders = [
     lineItems: 12,
     buyer: "David Wilson",
     terms: "Net 30",
-    currency: "USD"
+    currency: "PHP"
   },
   {
     id: "PO-2024-005674",
@@ -110,7 +110,7 @@ const mockPurchaseOrders = [
     lineItems: 6,
     buyer: "Alice Johnson",
     terms: "Net 45",
-    currency: "USD"
+    currency: "PHP"
   }
 ]
 
@@ -199,7 +199,7 @@ export default function PurchaseOrders() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              ${mockPurchaseOrders.reduce((sum, o) => sum + o.totalAmount, 0).toLocaleString()}
+              ₱{mockPurchaseOrders.reduce((sum, o) => sum + o.totalAmount, 0).toLocaleString()}
             </div>
             <p className="text-xs text-muted-foreground">
               Open orders
@@ -305,11 +305,12 @@ export default function PurchaseOrders() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="currency">Currency</Label>
-                  <Select defaultValue="usd">
+                  <Select defaultValue="php">
                     <SelectTrigger>
                       <SelectValue placeholder="Select currency" />
                     </SelectTrigger>
                     <SelectContent>
+                      <SelectItem value="php">PHP</SelectItem>
                       <SelectItem value="usd">USD</SelectItem>
                       <SelectItem value="eur">EUR</SelectItem>
                       <SelectItem value="gbp">GBP</SelectItem>
@@ -342,7 +343,7 @@ export default function PurchaseOrders() {
                     <Input className="col-span-3" placeholder="Item description..." />
                     <Input className="col-span-2" type="number" placeholder="Qty" />
                     <Input className="col-span-2" type="number" placeholder="0.00" />
-                    <Input className="col-span-2" value="$0.00" disabled />
+                    <Input className="col-span-2" value="₱0.00" disabled />
                     <Input className="col-span-2" type="date" />
                     <Button size="sm" variant="outline" className="col-span-1">
                       <Plus className="h-3 w-3" />
@@ -353,7 +354,7 @@ export default function PurchaseOrders() {
               
               <div className="flex justify-between items-center pt-4 border-t">
                 <div className="text-lg font-semibold">
-                  Total: $0.00
+                  Total: ₱0.00
                 </div>
               </div>
             </div>
@@ -398,19 +399,19 @@ export default function PurchaseOrders() {
                   <TableCell className="font-medium">{order.id}</TableCell>
                   <TableCell>{order.supplier}</TableCell>
                   <TableCell>{getStatusBadge(order.status)}</TableCell>
-                  <TableCell>${order.totalAmount.toLocaleString()}</TableCell>
+                  <TableCell>₱{order.totalAmount.toLocaleString()}</TableCell>
                   <TableCell>{order.orderDate}</TableCell>
                   <TableCell>{order.expectedDate}</TableCell>
                   <TableCell>
                     {order.receivedAmount > 0 ? (
                       <div className="flex flex-col">
-                        <span>${order.receivedAmount.toLocaleString()}</span>
+                        <span>₱{order.receivedAmount.toLocaleString()}</span>
                         <span className="text-xs text-muted-foreground">
                           {Math.round((order.receivedAmount / order.totalAmount) * 100)}%
                         </span>
                       </div>
                     ) : (
-                      <span className="text-muted-foreground">$0</span>
+                      <span className="text-muted-foreground">₱0</span>
                     )}
                   </TableCell>
                   <TableCell>{order.buyer}</TableCell>

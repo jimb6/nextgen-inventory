@@ -189,11 +189,12 @@ export default function SystemSettingsPage() {
               <div className="grid gap-4 md:grid-cols-2">
                 <div>
                   <Label htmlFor="baseCurrency">Base Currency</Label>
-                  <Select defaultValue="USD">
+                  <Select defaultValue="PHP">
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
+                      <SelectItem value="PHP">PHP - Philippine Peso</SelectItem>
                       <SelectItem value="USD">USD - US Dollar</SelectItem>
                       <SelectItem value="EUR">EUR - Euro</SelectItem>
                       <SelectItem value="GBP">GBP - British Pound</SelectItem>

@@ -84,7 +84,7 @@ const mockSuppliers = [
     email: "john@techsupply.com",
     phone: "+1-555-0123",
     paymentTerms: "Net 30",
-    currency: "USD",
+    currency: "PHP",
     isActive: true,
     rating: 4.5
   },
@@ -96,7 +96,7 @@ const mockSuppliers = [
     email: "sarah@industrial.com",
     phone: "+1-555-0456",
     paymentTerms: "Net 45",
-    currency: "USD",
+    currency: "PHP",
     isActive: true,
     rating: 4.2
   }
@@ -519,11 +519,12 @@ export default function MasterData() {
                 <div className="grid grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <Label>Default Currency</Label>
-                    <Select defaultValue="usd">
+                    <Select defaultValue="php">
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
+                        <SelectItem value="php">PHP - Philippine Peso</SelectItem>
                         <SelectItem value="usd">USD - US Dollar</SelectItem>
                         <SelectItem value="eur">EUR - Euro</SelectItem>
                         <SelectItem value="gbp">GBP - British Pound</SelectItem>
